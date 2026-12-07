@@ -40,41 +40,41 @@ public class TankController : MonoBehaviour
 
 	private void Handle_AcceleratePerformed(InputAction.CallbackContext context)
 	{
-
+		Debug.Log($"Accelerate performed {context.ReadValue<float>()}");
 	}
 
 	private void Handle_AccelerateCanceled(InputAction.CallbackContext context)
 	{
-
+		Debug.Log($"Accelerate canceled {context.ReadValue<float>()}");
 	}
 
 	private void Handle_SteerPerformed(InputAction.CallbackContext context)
 	{
+        Debug.Log($"steer performed {context.ReadValue<float>()}");
+    }
 
-	}
-
-	private void Handle_SteerCanceled(InputAction.CallbackContext context)
+    private void Handle_SteerCanceled(InputAction.CallbackContext context)
 	{
+        Debug.Log($"steer canceled {context.ReadValue<float>()}");
+    }
 
-	}
-
-	private void Handle_FirePerformed(InputAction.CallbackContext context)
+    private void Handle_FirePerformed(InputAction.CallbackContext context)
 	{
+        Debug.Log("fire performed");
+    }
 
-	}
-
-	private void Handle_FireCanceled(InputAction.CallbackContext context)
+    private void Handle_FireCanceled(InputAction.CallbackContext context)
 	{
+        Debug.Log("fire canceled");
+    }
 
-	}
-
-	private void Handle_AimPerformed(InputAction.CallbackContext context)
+    private void Handle_AimPerformed(InputAction.CallbackContext context)
 	{
+        Debug.Log($"aim performed {context.ReadValue<Vector2>()}");
+    }
 
-	}
-
-	private void Handle_ZoomPerformed(InputAction.CallbackContext context)
+    private void Handle_ZoomPerformed(InputAction.CallbackContext context)
 	{
-
-	}
+        Debug.Log("zoom performed");
+    }
 }
