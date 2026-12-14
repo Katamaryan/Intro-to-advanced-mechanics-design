@@ -1,4 +1,7 @@
+using NUnit.Framework;
 using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -11,11 +14,14 @@ public class TankController : MonoBehaviour
 	[SerializeField] private float m_tankSpeedReverse;
 	private float m_accel;
 	[SerializeField] private Transform[] m_wheels;
+	private Track[] m_tracks;
+	private SuspensionArm[] m_suspensionArms;
 
 	private void Awake()
 	{
 		m_ActionMap = new AM_02Tank();
 		m_rb = GetComponent<Rigidbody>();
+		m_tracks = GetComponentsInChildren<Track>();
 
 		for (int i = 0; i < m_wheels.Length; i++)
 		{
@@ -24,6 +30,21 @@ public class TankController : MonoBehaviour
 			else
 				m_wheels[i] = transform.GetChild(3).transform.GetChild(i - 2).transform.GetChild(0);
         }
+    }
+
+	private void Start()
+	{
+        List<SuspensionArm> SusArms = new List<SuspensionArm>();
+        for (int i = 0; i < m_tracks.Length; i++)
+        {
+            SuspensionArm[] temp = m_tracks[i].m_suspensionArms;
+			for (int j = 0; j < temp.Length; j++)
+			{
+				SusArms.Add(m_tracks[i].m_suspensionArms[j]);
+			}
+        }
+
+        m_suspensionArms = SusArms.ToArray();
     }
 
 	private void OnEnable()
@@ -53,28 +74,20 @@ public class TankController : MonoBehaviour
 		m_ActionMap.Default.Zoom.performed -= Handle_ZoomPerformed;
 	}
 
-	private void FixedUpdate() 
-	{
-		Vector3 TankForward = transform.forward;
-		float TankSpeed = 0;
-		if (m_accel == 1)
-			TankSpeed = m_tankSpeedForward;
-		else if (m_accel == -1)
-			TankSpeed = m_tankSpeedReverse;
-		foreach(var wheel in m_wheels)
-		{
-			m_rb.AddForceAtPosition(m_accel * TankSpeed * TankForward, wheel.position, ForceMode.Acceleration);
-		}
-	}
+	
 
 	private void Handle_AcceleratePerformed(InputAction.CallbackContext context)
 	{
 		m_accel = context.ReadValue<float>();
+		for (int i = 0; i < m_suspensionArms.Length; i++)
+			m_suspensionArms[i].m_wheel.ApplyForce(m_rb, m_accel);
 	}
 
 	private void Handle_AccelerateCanceled(InputAction.CallbackContext context)
 	{
 		m_accel = 0.0f;
+		for (int i = 0; i < m_suspensionArms.Length; i++)
+			m_suspensionArms[i].m_wheel.BrakeForce();
 	}
 
 	private void Handle_SteerPerformed(InputAction.CallbackContext context)
