@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,13 +10,17 @@ public class TankController : MonoBehaviour
 {
 	private AM_02Tank m_ActionMap; //input
 
+	public event Action<Vector2> OnAimPerformed;
+	public event Action<float> OnZoomPerformed;
+
 	private Rigidbody m_rb;
 	[SerializeField] private float m_tankSpeedForward;
 	[SerializeField] private float m_tankSpeedReverse;
 	private float m_accel;
-	[SerializeField] private Transform[] m_wheels;
 	private Track[] m_tracks;
 	private SuspensionArm[] m_suspensionArms;
+
+	
 
 	private void Awake()
 	{
@@ -23,13 +28,6 @@ public class TankController : MonoBehaviour
 		m_rb = GetComponent<Rigidbody>();
 		m_tracks = GetComponentsInChildren<Track>();
 
-		for (int i = 0; i < m_wheels.Length; i++)
-		{
-			if (i < 3)
-				m_wheels[i] = transform.GetChild(2).transform.GetChild(i + 1).transform.GetChild(0);
-			else
-				m_wheels[i] = transform.GetChild(3).transform.GetChild(i - 2).transform.GetChild(0);
-        }
     }
 
 	private void Start()
@@ -112,11 +110,14 @@ public class TankController : MonoBehaviour
 
     private void Handle_AimPerformed(InputAction.CallbackContext context)
 	{
-        Debug.Log($"aim performed {context.ReadValue<Vector2>()}");
+		//      Debug.Log($"aim performed {context.ReadValue<Vector2>()}");
+		
+		OnAimPerformed.Invoke(context.ReadValue<Vector2>());
     }
 
     private void Handle_ZoomPerformed(InputAction.CallbackContext context)
 	{
-        Debug.Log("zoom performed");
-    }
+		//Debug.Log("zoom performed");
+		OnZoomPerformed.Invoke(context.ReadValue<float>());
+	}
 }

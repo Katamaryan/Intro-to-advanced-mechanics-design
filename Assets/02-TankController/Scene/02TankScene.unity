@@ -119,6 +119,53 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &54362118
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 54362120}
+  - component: {fileID: 54362119}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &54362119
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 54362118}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efae009eec21cd4468630f5accc0605c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  m_tankPrefab: {fileID: 0}
+  m_tankRef: {fileID: 928874461}
+  m_camSpringarm: {fileID: 1785130833}
+--- !u!4 &54362120
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 54362118}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -13.36948, y: -4.02497, z: 0.06907}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &55085256
 GameObject:
   m_ObjectHideFlags: 0
@@ -1380,6 +1427,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd46896108fa536498a0e72ef5c843f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 02-Tank-k011400p::SuspensionArm
+  m_suspensionArmLength: 0.5
+  m_suspensionLayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_wheel: {fileID: 0}
 --- !u!1 &795188233
 GameObject:
@@ -1669,13 +1720,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 880163265}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.2242281, y: -0, z: -0, w: 0.9745367}
-  m_LocalPosition: {x: 0, y: 4.584, z: -5.64}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -6}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 25.915, y: 0, z: 0}
+  m_Father: {fileID: 1785130832}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &880163269
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2275,7 +2326,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_tankSpeedForward: 0
   m_tankSpeedReverse: 0
-  m_wheels: []
 --- !u!4 &928874463
 Transform:
   m_ObjectHideFlags: 0
@@ -2319,7 +2369,7 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 1
   m_IsKinematic: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 0
 --- !u!1 &934198954
@@ -2889,6 +2939,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd46896108fa536498a0e72ef5c843f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 02-Tank-k011400p::SuspensionArm
+  m_suspensionArmLength: 0.5
+  m_suspensionLayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_wheel: {fileID: 0}
 --- !u!1 &1124852847
 GameObject:
@@ -3271,6 +3325,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd46896108fa536498a0e72ef5c843f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 02-Tank-k011400p::SuspensionArm
+  m_suspensionArmLength: 0.5
+  m_suspensionLayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_wheel: {fileID: 0}
 --- !u!1 &1235931972
 GameObject:
@@ -3848,6 +3906,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd46896108fa536498a0e72ef5c843f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 02-Tank-k011400p::SuspensionArm
+  m_suspensionArmLength: 0.5
+  m_suspensionLayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_wheel: {fileID: 0}
 --- !u!1 &1692009104
 GameObject:
@@ -4038,7 +4100,62 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd46896108fa536498a0e72ef5c843f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 02-Tank-k011400p::SuspensionArm
+  m_suspensionArmLength: 0.5
+  m_suspensionLayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_wheel: {fileID: 0}
+--- !u!1 &1785130831
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1785130832}
+  - component: {fileID: 1785130833}
+  m_Layer: 0
+  m_Name: CameraSpringArm
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1785130832
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1785130831}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 4, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 880163268}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1785130833
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1785130831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53600eb55c6d96f4eb1df609fcbd9c5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  m_target: {fileID: 0}
+  m_minXAngleDeg: 10
+  m_maxXAngleDeg: 60
+  m_cameraSensitivity: 1
+  m_springArm: {fileID: 1785130832}
+  m_camera: {fileID: 880163267}
 --- !u!1 &1803464508
 GameObject:
   m_ObjectHideFlags: 0
@@ -4189,6 +4306,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd46896108fa536498a0e72ef5c843f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 02-Tank-k011400p::SuspensionArm
+  m_suspensionArmLength: 0.5
+  m_suspensionLayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_wheel: {fileID: 0}
 --- !u!1 &1896376904
 GameObject:
@@ -4644,10 +4765,11 @@ BoxCollider:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 54362120}
   - {fileID: 255864980}
   - {fileID: 1032749535}
+  - {fileID: 1785130832}
   - {fileID: 928874463}
-  - {fileID: 880163268}
   - {fileID: 122966975}
   - {fileID: 970418847}
   - {fileID: 414424484}
